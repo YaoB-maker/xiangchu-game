@@ -1,0 +1,82 @@
+{
+  "INTJ_m_cold": {
+    "base": "C:/Users/Windows/WorkBuddy/2026-10-09-09-11-42/art_samples/INTJ_new/半写实生活感场景插画_一位_26_岁的中国男性_身形清瘦_黑_2026-10-09T01-19-12.png",
+    "mood": "C:/Users/Windows/WorkBuddy/2026-10-09-09-11-42/art_samples/diffs/INTJ_m_cold_v5/以输入图为基准做表情与姿态差分_保持同一个人物的五官脸型_同_2026-10-09T02-57-09.png",
+    "pos_base": 8
+  },
+  "INTJ_m_warm": {
+    "base": "C:/Users/Windows/WorkBuddy/2026-10-09-09-11-42/art_samples/INTJ_new/半写实生活感场景插画_一位_26_岁的中国男性_身形清瘦_黑_2026-10-09T01-19-12.png",
+    "mood": "C:/Users/Windows/WorkBuddy/2026-10-09-09-11-42/art_samples/diffs/INTJ_m_warm_v5/以输入图为基准做表情与姿态差分_保持同一个人物的五官脸型_同_2026-10-09T02-57-34.png",
+    "pos_base": 8
+  },
+  "INTJ_f_cold": {
+    "base": "C:/Users/Windows/WorkBuddy/2026-10-09-09-11-42/art_samples/INTJ_new/半写实生活感场景插画_一位_27_岁的中国女性_身形清瘦_黑_2026-10-09T01-19-13.png",
+    "mood": "C:/Users/Windows/WorkBuddy/2026-10-09-09-11-42/art_samples/diffs/INTJ_f/把这张插画改成_疏离冷淡的一刻__以输入图为基准做表情与姿态_2026-10-09T02-59-43.png",
+    "pos_base": 10
+  },
+  "INTJ_f_warm": {
+    "base": "C:/Users/Windows/WorkBuddy/2026-10-09-09-11-42/art_samples/INTJ_new/半写实生活感场景插画_一位_27_岁的中国女性_身形清瘦_黑_2026-10-09T01-19-13.png",
+    "mood": "C:/Users/Windows/WorkBuddy/2026-10-09-09-11-42/art_samples/diffs/INTJ_f/把这张插画改成_松动温和的一刻__以输入图为基准做表情与姿态_2026-10-09T02-59-42.png",
+    "pos_base": 10
+  },
+  "INTP_m_cold": {
+    "base": "C:/Users/Windows/WorkBuddy/2026-10-09-09-11-42/art_samples/INTP_fix/半写实生活感场景插画_一位_25_岁的中国男性_身形松弛微驼_2026-10-09T02-04-23.png",
+    "mood": "C:/Users/Windows/WorkBuddy/2026-10-09-09-11-42/art_samples/diffs/gen/松弛微驼男性_改为_疏离冷淡__以输入图为基准做表情与姿态差_2026-10-09T03-01-15.png",
+    "pos_base": 22
+  },
+  "INTP_m_warm": {
+    "base": "C:/Users/Windows/WorkBuddy/2026-10-09-09-11-42/art_samples/INTP_fix/半写实生活感场景插画_一位_25_岁的中国男性_身形松弛微驼_2026-10-09T02-04-23.png",
+    "mood": "C:/Users/Windows/WorkBuddy/2026-10-09-09-11-42/art_samples/diffs/gen/松弛微驼男性_改为_松动温和__以输入图为基准做表情与姿态差_2026-10-09T03-01-54.png",
+    "pos_base": 22
+  },
+  "INTP_f_cold": {
+    "base": "C:/Users/Windows/WorkBuddy/2026-10-09-09-11-42/art_samples/INTP_fix/半写实生活感场景插画_一位_24_岁的中国女性_身形松弛_深_2026-10-09T02-04-23.png",
+    "mood": "C:/Users/Windows/WorkBuddy/2026-10-09-09-11-42/art_samples/diffs/gen/松弛微驼女性_改为_疏离冷淡__以输入图为基准做表情与姿态差_2026-10-09T03-01-16.png",
+    "pos_base": 21
+  },
+  "INTP_f_warm": {
+    "base": "C:/Users/Windows/WorkBuddy/2026-10-09-09-11-42/art_samples/INTP_fix/半写实生活感场景插画_一位_24_岁的中国女性_身形松弛_深_2026-10-09T02-04-23.png",
+    "mood": "C:/Users/Windows/WorkBuddy/2026-10-09-09-11-42/art_samples/diffs/gen/松弛微驼女性_改为_松动温和__以输入图为基准做表情与姿态差_2026-10-09T03-01-50.png",
+    "pos_base": 21
+  },
+  "ENTJ_m_cold": {
+    "base": "C:/Users/Windows/WorkBuddy/2026-10-09-09-11-42/art_samples/NT_batch/半写实生活感场景插画_一位_29_岁的中国男性_身形挺拔_肩_2026-10-09T01-32-06.png",
+    "mood": "C:/Users/Windows/WorkBuddy/2026-10-09-09-11-42/art_samples/diffs/gen/挺拔利落男性_改为_疏离冷淡__以输入图为基准做表情与姿态差_2026-10-09T03-01-17.png",
+    "pos_base": 3
+  },
+  "ENTJ_m_warm": {
+    "base": "C:/Users/Windows/WorkBuddy/2026-10-09-09-11-42/art_samples/NT_batch/半写实生活感场景插画_一位_29_岁的中国男性_身形挺拔_肩_2026-10-09T01-32-06.png",
+    "mood": "C:/Users/Windows/WorkBuddy/2026-10-09-09-11-42/art_samples/diffs/gen/挺拔利落男性_改为_松动温和__以输入图为基准做表情与姿态差_2026-10-09T03-01-48.png",
+    "pos_base": 3
+  },
+  "ENTJ_f_cold": {
+    "base": "C:/Users/Windows/WorkBuddy/2026-10-09-09-11-42/art_samples/NT_batch/半写实生活感场景插画_一位_28_岁的中国女性_身形挺拔_肩_2026-10-09T01-32-08.png",
+    "mood": "C:/Users/Windows/WorkBuddy/2026-10-09-09-11-42/art_samples/diffs/gen/挺拔利落女性_改为_疏离冷淡__以输入图为基准做表情与姿态差_2026-10-09T03-01-16.png",
+    "pos_base": 9
+  },
+  "ENTJ_f_warm": {
+    "base": "C:/Users/Windows/WorkBuddy/2026-10-09-09-11-42/art_samples/NT_batch/半写实生活感场景插画_一位_28_岁的中国女性_身形挺拔_肩_2026-10-09T01-32-08.png",
+    "mood": "C:/Users/Windows/WorkBuddy/2026-10-09-09-11-42/art_samples/diffs/gen/挺拔利落女性_改为_松动温和__以输入图为基准做表情与姿态差_2026-10-09T03-01-51.png",
+    "pos_base": 9
+  },
+  "ENTP_m_cold": {
+    "base": "C:/Users/Windows/WorkBuddy/2026-10-09-09-11-42/art_samples/NT_batch/半写实生活感场景插画_一位_25_岁的中国男性_深棕色微卷短_2026-10-09T01-32-05.png",
+    "mood": "C:/Users/Windows/WorkBuddy/2026-10-09-09-11-42/art_samples/diffs/gen/眉眼带笑男性_改为_疏离冷淡__以输入图为基准做表情与姿态差_2026-10-09T03-01-17.png",
+    "pos_base": 18
+  },
+  "ENTP_m_warm": {
+    "base": "C:/Users/Windows/WorkBuddy/2026-10-09-09-11-42/art_samples/NT_batch/半写实生活感场景插画_一位_25_岁的中国男性_深棕色微卷短_2026-10-09T01-32-05.png",
+    "mood": "C:/Users/Windows/WorkBuddy/2026-10-09-09-11-42/art_samples/diffs/gen/眉眼带笑男性_改为_松动温和__以输入图为基准做表情与姿态差_2026-10-09T03-01-54.png",
+    "pos_base": 18
+  },
+  "ENTP_f_cold": {
+    "base": "C:/Users/Windows/WorkBuddy/2026-10-09-09-11-42/art_samples/NT_batch/半写实生活感场景插画_一位_24_岁的中国女性_深棕色齐肩微_2026-10-09T01-32-05.png",
+    "mood": "C:/Users/Windows/WorkBuddy/2026-10-09-09-11-42/art_samples/diffs/gen/眉眼带笑女性_改为_疏离冷淡__以输入图为基准做表情与姿态差_2026-10-09T03-01-20.png",
+    "pos_base": 18
+  },
+  "ENTP_f_warm": {
+    "base": "C:/Users/Windows/WorkBuddy/2026-10-09-09-11-42/art_samples/NT_batch/半写实生活感场景插画_一位_24_岁的中国女性_深棕色齐肩微_2026-10-09T01-32-05.png",
+    "mood": "C:/Users/Windows/WorkBuddy/2026-10-09-09-11-42/art_samples/diffs/gen/眉眼带笑女性_改为_松动温和__以输入图为基准做表情与姿态差_2026-10-09T03-01-54.png",
+    "pos_base": 18
+  }
+}

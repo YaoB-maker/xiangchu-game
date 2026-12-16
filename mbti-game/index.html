@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>相处 · 16 型人格相处模拟</title>
+<meta name="description" content="基于荣格认知功能栈的 16 型人格相处模拟。每一句话都会被算成一个行为标签，用他能接收的方式靠近他。">
+<meta name="theme-color" content="#F7F5F1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232C2C2A'/%3E%3Ctext x='32' y='46' font-size='36' text-anchor='middle' fill='%23F7F5F1' font-family='sans-serif'%3E%E7%9B%B8%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <section id="screen-title" class="screen is-active">
+    <div class="wrap title-wrap">
+      <p class="eyebrow">基于荣格认知功能栈，而非网络标签</p>
+      <h1 class="game-title">相处</h1>
+      <p class="game-sub">16 种人格，32 个人。他们不是梗，是真实的思维方式。</p>
+      <p class="game-desc">
+        每一次相处给你 5 个选项，每个选项对应一个行为标签，再对照这个人的偏好结算好感度。<br>
+        用他能接收的方式靠近他，而不是用你觉得对的方式。
+      </p>
+      <div class="title-actions">
+        <button class="primary-btn" id="startBtn">开始相处</button>
+        <button class="ghost-btn" id="continueBtn" style="display:none">继续上次</button>
+        <button class="ghost-btn" id="continueFreeBtn" style="display:none">继续上次的对话</button>
+      </div>
+      <div class="title-actions second">
+        <button class="ghost-btn free-entry" id="freeBtn">自由对话模式 · 让大模型扮演他</button>
+      </div>
+      <div class="pref-row">
+        <span class="pref-label" id="prefNumbersTitle">好感度数值</span>
+        <span id="prefNumbersLabel" class="pref-state">已关闭（只用表情和语气暗示）</span>
+        <button class="ghost-btn small" id="prefNumbersBtn" aria-pressed="false" aria-describedby="prefNumbersTitle">切换</button>
+      </div>
+      <p class="title-foot">攻略逻辑由 8 个行为标签 × 16 型偏好权重驱动；踩中劣势功能雷区会直接锁定坏结局。</p>
+    </div>
+  </section>
+
+  <section id="screen-select" class="screen">
+    <div class="wrap">
+      <button class="back-link" id="backToTitle">返回</button>
+      <h2 class="page-title">选择你想靠近的人</h2>
+      <p class="page-sub" id="selectSub">四个人格群体，共 16 个类型。每个类型都有男、女两个版本。</p>
+      <div id="typeGridWrap"></div>
+    </div>
+  </section>
+
+  <section id="screen-gender" class="screen">
+    <div class="wrap">
+      <button class="back-link" id="backFromGender">返回</button>
+      <div class="gender-head" id="genderHead"></div>
+      <div class="gender-grid">
+        <button class="gender-card" id="gStartM">
+          <span class="gender-avatar" id="gAvatarM"></span>
+          <span class="gender-tag">男</span>
+          <span class="gender-name" id="gNameM">—</span>
+          <span class="gender-go">开始相处</span>
+        </button>
+        <button class="gender-card" id="gStartF">
+          <span class="gender-avatar" id="gAvatarF"></span>
+          <span class="gender-tag">女</span>
+          <span class="gender-name" id="gNameF">—</span>
+          <span class="gender-go">开始相处</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-intro" class="screen">
+    <div class="wrap">
+      <div class="intro-card" id="introWrap"></div>
+      <div class="intro-actions">
+        <button class="primary-btn" id="introStart">进入第一次相处</button>
+        <button class="ghost-btn" id="introBack">换一个人</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-scene" class="screen">
+    <div class="hud" id="hud"></div>
+    <div class="wrap scene-wrap" id="sceneWrap"></div>
+  </section>
+
+  <section id="screen-ending" class="screen">
+    <div class="wrap" id="endingWrap"></div>
+  </section>
+
+  <section id="screen-free-setup" class="screen">
+    <div class="wrap" id="freeSetupWrap"></div>
+  </section>
+
+  <section id="screen-free-chat" class="screen">
+    <div class="hud" id="freeHud"></div>
+    <div class="wrap chat-wrap" id="freeChatWrap"></div>
+  </section>
+
+</div>
+
+<noscript>
+  <div class="wrap"><p class="page-sub">这个游戏需要 JavaScript 才能运行。</p></div>
+</noscript>
+
+<script src="js/data-core.js"></script>
+<script src="js/data-nt.js"></script>
+<script src="js/data-nf.js"></script>
+<script src="js/data-sj.js"></script>
+<script src="js/data-sp.js"></script>
+<script src="js/portraits.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/freechat.js"></script>
+</body>
+</html>

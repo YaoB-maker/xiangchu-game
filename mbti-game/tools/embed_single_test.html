@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>单文件内嵌兼容测试</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; padding: 16px; background: #F7F5F1; color: #2C2C2A; }
+  h1 { font-size: 18px; margin: 0 0 12px; }
+  .row { display: flex; gap: 16px; align-items: flex-start; }
+  .col { flex: 1 1 0; }
+  h2 { font-size: 13px; font-weight: 500; margin: 0 0 8px; padding: 6px 8px;
+       background: #2C2C2A; color: #F7F5F1; border-radius: 6px; }
+  iframe { width: 100%; height: 720px; border: 1px solid #ccc; border-radius: 8px;
+           background: #fff; display: block; }
+  pre { margin-top: 14px; padding: 10px; background: #fff; border: 1px solid #ddd;
+        border-radius: 8px; font-size: 12px; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<h1>单文件 HTML 内嵌兼容测试 —— 同一个文件放进两种沙箱 iframe</h1>
+<div class="row">
+  <div class="col">
+    <h2>A · sandbox="allow-scripts"（严格：不透明源，localStorage 通常被禁）</h2>
+    <iframe id="fa" src="/dist/mbti_companion_single.html" sandbox="allow-scripts"></iframe>
+  </div>
+  <div class="col">
+    <h2>B · sandbox="allow-scripts allow-same-origin"（常见平台配置）</h2>
+    <iframe id="fb" src="/dist/mbti_companion_single.html" sandbox="allow-scripts allow-same-origin"></iframe>
+  </div>
+</div>
+<pre id="out">等待 iframe 载入…</pre>
+<script>
+window.__result = null;
+setTimeout(function () {
+  var r = {};
+  var fa = document.getElementById('fa'), fb = document.getElementById('fb');
+  try { r.aTitle = fa.contentDocument.title; r.aAccess = 'ok'; }
+  catch (e) { r.aAccess = 'BLOCKED:' + e.name; }
+  try {
+    var d = fb.contentDocument;
+    r.bAccess = 'ok';
+    r.bTitle = d.title;
+    r.bScreens = d.querySelectorAll('.screen').length;
+    r.bTypeCards = d.querySelectorAll('.type-card').length;
+    r.bScripts = d.querySelectorAll('script').length;
+    r.bExtScript = d.querySelectorAll('script[src]').length;
+    r.bInlineImgs = (d.documentElement.innerHTML.match(/data:image\/webp;base64,/g) || []).length;
+    r.bStorage = (function () { try { d.defaultView.localStorage.setItem('t', '1'); d.defaultView.localStorage.removeItem('t'); return 'ok'; } catch (e) { return 'BLOCKED:' + e.name; } })();
+    r.bFreeBtn = !!d.getElementById('freeBtn');
+    r.bActive = [].map.call(d.querySelectorAll('.screen.is-active'), function (s) { return s.id; });
+  } catch (e) { r.bAccess = 'BLOCKED:' + e.name; }
+  window.__result = r;
+  document.getElementById('out').textContent = JSON.stringify(r, null, 2);
+}, 9000);
+</script>
+</body>
+</html>

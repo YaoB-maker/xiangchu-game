@@ -1,0 +1,21 @@
+# Ignore
+.workbuddy/
+_art_sample/
+mbti-game/_backup/
+mbti-game/assets/_debug/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Python
+__pycache__/
+*.pyc
+
+# Node
+node_modules/
+
+# Local runtime data
+*.log

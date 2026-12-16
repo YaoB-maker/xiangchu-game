@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>头图差分验收</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+  body { background:#faf9f7; margin:0; padding:10px; font-family:"Microsoft YaHei",sans-serif; }
+  h2 { font-size:15px; margin:10px 0 4px; color:#333; }
+  .row { display:flex; gap:8px; }
+  .cell { width:330px; }
+  .cap { font-size:12px; color:#a00; margin-top:3px; }
+  .scene-hero { width:330px; }
+  .meta { font-size:11px; color:#666; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="../js/portraits.js"></script>
+<script>
+/* 用法：hero_check.html?t=ISTP_m,ISTP_f,ESFP_m
+   不传 t 时默认列出全部已登记差分的类型 */
+var P = window.MBTI.PORTRAITS;
+var q = new URLSearchParams(location.search).get('t');
+var LIST = q ? q.split(',')
+             : Object.keys(P).filter(function (k) { return P[k].cold || P[k].warm; });
+var root = document.getElementById('root');
+LIST.forEach(function (k) {
+  var e = P[k];
+  if (!e) return;
+  var h = document.createElement('h2');
+  h.textContent = k;
+  root.appendChild(h);
+  var row = document.createElement('div');
+  row.className = 'row';
+  [['base 平常', e.base, e.pos], ['cold 疏离', e.cold, e.coldPos], ['warm 亲近', e.warm, e.warmPos]]
+    .forEach(function (t) {
+      var cell = document.createElement('div');
+      cell.className = 'cell';
+      cell.innerHTML = '<div class="scene-hero">'
+        + (t[1] ? '<img src="../' + t[1] + '" style="object-position:' + (t[2] || '50% 0%') + '">' : '')
+        + '</div><div class="cap">' + t[0] + '</div><div class="meta">'
+        + (t[1] ? t[1].split('/').pop() + ' · ' + t[2] : '（缺）') + '</div>';
+      row.appendChild(cell);
+    });
+  root.appendChild(row);
+});
+</script>
+</body>
+</html>

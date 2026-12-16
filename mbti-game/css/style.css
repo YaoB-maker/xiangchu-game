@@ -1,0 +1,592 @@
+/* 相处 · 样式表 */
+:root {
+  --bg: #F7F5F1;
+  --card: #FFFFFF;
+  --ink: #2C2C2A;
+  --ink2: #5F5E5A;
+  /* --ink3 原来 #888780：在 #F7F5F1 上只有 3.31:1、在白卡上 3.61:1，
+     而它被大量用在 11.5~12.5px 的次级文字上，不达 WCAG AA 正文要求的 4.5:1。
+     加深到 #6B6A64 后约 5.1:1，视觉层级仍在。 */
+  --ink3: #6B6A64;
+  --line: rgba(0, 0, 0, 0.09);
+  --line2: rgba(0, 0, 0, 0.16);
+  --radius: 14px;
+  --radius-lg: 20px;
+  --up: #A32D2D;
+  --down: #0B6049;
+  --focus: #2C2C2A;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 15px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+button { font-family: inherit; cursor: pointer; }
+
+/* 全站键盘焦点：原来是靠各控件自己的边框变化，输入框还写了 outline:none，
+   键盘用户几乎看不到焦点在哪。统一补一个高对比焦点环。 */
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.option:focus-visible, .type-card:focus-visible, .gender-card:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.screen { display: none; }
+.screen.is-active { display: block; }
+
+.wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 40px 22px 90px;
+}
+
+/* ---------- 标题页 ---------- */
+.title-wrap { padding-top: 14vh; text-align: center; }
+.eyebrow {
+  font-size: 12px; letter-spacing: .12em; color: var(--ink3);
+  margin: 0 0 14px;
+}
+.game-title {
+  font-size: 46px; font-weight: 500; letter-spacing: .22em;
+  margin: 0 0 8px; text-indent: .22em;
+}
+.game-sub { font-size: 15px; color: var(--ink2); margin: 0 0 22px; }
+.game-desc {
+  font-size: 13.5px; color: var(--ink2); line-height: 2;
+  max-width: 460px; margin: 0 auto 34px;
+}
+.title-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.primary-btn {
+  background: var(--ink); color: #fff; border: none;
+  padding: 13px 34px; border-radius: 999px; font-size: 15px; font-weight: 500;
+  transition: opacity .16s;
+}
+.primary-btn:hover { opacity: .85; }
+.ghost-btn {
+  background: transparent; color: var(--ink2); border: 0.5px solid var(--line2);
+  padding: 12px 22px; border-radius: 999px; font-size: 14px;
+  transition: background .16s, color .16s;
+}
+.ghost-btn:hover { background: rgba(0,0,0,.04); color: var(--ink); }
+.ghost-btn.small { padding: 5px 14px; font-size: 12.5px; }
+.pref-row {
+  display: flex; align-items: center; gap: 10px; justify-content: center;
+  margin-top: 34px; flex-wrap: wrap;
+}
+.pref-label { font-size: 12.5px; color: var(--ink3); }
+.pref-state { font-size: 12.5px; color: var(--ink2); }
+.title-foot {
+  font-size: 12px; color: var(--ink3); margin-top: 46px;
+  max-width: 460px; margin-left: auto; margin-right: auto; line-height: 1.9;
+}
+
+/* ---------- 通用页头 ---------- */
+.back-link {
+  background: none; border: none; padding: 0; margin-bottom: 22px;
+  font-size: 13px; color: var(--ink3);
+}
+.back-link:hover { color: var(--ink); }
+.page-title { font-size: 22px; font-weight: 500; margin: 0 0 8px; }
+.page-sub { font-size: 13.5px; color: var(--ink2); margin: 0 0 30px; }
+.muted { color: var(--ink3); }
+
+/* ---------- 类型选择 ---------- */
+/* 每个群体固定 4 个类型。原来用 auto-fit minmax(210px,1fr)，720px 容器算出 3 列，
+   于是 4 张卡排成「3 + 1」，第二行右侧空出 2/3。改成固定 2 列 = 2×2。 */
+.group-block { margin-bottom: 34px; }
+.group-head { margin-bottom: 14px; }
+.group-chip {
+  display: inline-block; padding: 5px 14px; border-radius: 999px;
+  font-size: 12.5px; font-weight: 500;
+}
+.type-grid {
+  display: grid; gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.type-card {
+  background: var(--card); border: 0.5px solid var(--line);
+  border-radius: var(--radius); padding: 18px 18px 16px;
+  text-align: left; display: flex; flex-direction: column; gap: 6px;
+  transition: border-color .16s, transform .16s;
+}
+.type-card:hover { border-color: var(--c); transform: translateY(-2px); }
+.tc-code { font-size: 17px; font-weight: 500; color: var(--c); letter-spacing: .06em; }
+.tc-name { font-size: 13px; color: var(--ink2); }
+.tc-stack { font-size: 11.5px; color: var(--ink3); letter-spacing: .04em; }
+.tc-line { font-size: 12.5px; color: var(--ink2); margin-top: 6px; line-height: 1.6; }
+
+/* ---------- 性别选择 ---------- */
+.gender-head { margin-bottom: 28px; }
+.gc-code { font-size: 26px; font-weight: 500; letter-spacing: .08em; }
+.gender-head h2 { font-size: 19px; font-weight: 500; margin: 4px 0 8px; }
+.gc-stack { font-size: 13px; color: var(--ink2); margin: 0 0 14px; letter-spacing: .04em; }
+.gc-note {
+  font-size: 13.5px; color: var(--ink2); line-height: 1.9; margin: 0;
+  border-left: 2px solid var(--line2); padding-left: 14px;
+}
+.gender-grid { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; }
+.gender-card {
+  background: var(--card); border: 0.5px solid var(--line);
+  border-radius: var(--radius); padding: 30px 20px;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  transition: border-color .16s, transform .16s;
+}
+.gender-card:hover { border-color: var(--line2); transform: translateY(-2px); }
+.gender-tag {
+  font-size: 12px; color: var(--ink3); border: 0.5px solid var(--line2);
+  border-radius: 999px; padding: 2px 12px;
+}
+.gender-name { font-size: 20px; font-weight: 500; }
+.gender-go { font-size: 12.5px; color: var(--ink3); }
+
+/* ---------- 序章 ---------- */
+.intro-card {
+  background: var(--card); border: 0.5px solid var(--line);
+  border-radius: var(--radius-lg); padding: 34px 30px; text-align: center;
+}
+.intro-avatar {
+  width: 110px; height: 110px; border-radius: 50%; margin: 0 auto 16px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 40px; font-weight: 500;
+}
+.intro-name { font-size: 24px; font-weight: 500; margin: 0 0 8px; }
+.intro-code { font-size: 12.5px; color: var(--ink3); letter-spacing: .05em; margin: 0 0 20px; }
+.intro-note {
+  font-size: 13.5px; color: var(--ink2); line-height: 1.95;
+  text-align: left; margin: 0 0 22px;
+  border-top: 0.5px solid var(--line); padding-top: 20px;
+}
+.intro-rule { text-align: left; border-top: 0.5px solid var(--line); padding-top: 20px; }
+.intro-rule p { font-size: 13px; color: var(--ink2); margin: 0 0 10px; line-height: 1.85; }
+.intro-rule strong { font-weight: 500; color: var(--ink); }
+.intro-actions { display: flex; gap: 12px; justify-content: center; margin-top: 26px; flex-wrap: wrap; }
+
+/* ---------- 立绘（降级式：有图用图，没图/图挂了退回首字占位） ---------- */
+.avatar-frame {
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  overflow: hidden; flex-shrink: 0;
+}
+.avatar-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.avatar-frame .avatar-fallback { display: none; font-weight: 500; }
+.avatar-frame.no-img img { display: none; }
+.avatar-frame.no-img .avatar-fallback { display: block; }
+.gender-avatar, .ending-avatar { width: 64px; height: 64px; border-radius: 50%; font-size: 24px; }
+
+/* 场景头图：整图 + 按每张立绘实测的 object-position 取景 */
+.scene-hero {
+  position: relative; border-radius: var(--radius-lg); overflow: hidden;
+  background: #E8E4DC; aspect-ratio: 16 / 10; margin-bottom: 20px;
+}
+.scene-hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* 换心情时盖在旧图上的新图，淡入完成后由 JS 移除。
+   三张差分图的构图不同（i2i 会整张重绘），硬切会像换了一张图；
+   淡入让它读成「他的表情变了」。 */
+.scene-hero .hero-overlay {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; opacity: 0;
+  transition: opacity .22s ease;
+  pointer-events: none;
+}
+.scene-hero .hero-overlay.in { opacity: 1; }
+.scene-hero .avatar-fallback {
+  position: absolute; inset: 0; display: none;
+  align-items: center; justify-content: center; font-size: 72px; font-weight: 500;
+}
+.scene-hero.no-img { display: flex; align-items: center; justify-content: center; }
+.scene-hero.no-img .avatar-fallback { display: flex; }
+
+/* 心情 → 立绘滤镜差分（真表情差分文件就绪后由 manifest 的 moods 覆盖） */
+.mood-cold img { filter: grayscale(.35) brightness(.96); }
+.mood-warm img { filter: saturate(1.06) brightness(1.02); }
+
+/* ---------- HUD ---------- */
+.hud {
+  position: sticky; top: 0; z-index: 20;
+  background: rgba(247, 245, 241, .94);
+  backdrop-filter: blur(8px);
+  border-bottom: 0.5px solid var(--line);
+  padding: 12px 22px;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 14px; flex-wrap: wrap;
+}
+.hud-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.hud-name { font-size: 15px; font-weight: 500; color: var(--c); }
+.hud-code {
+  font-size: 11.5px; color: var(--c); background: var(--s);
+  padding: 2px 9px; border-radius: 999px; letter-spacing: .05em;
+}
+.hud-dots { display: flex; gap: 5px; }
+.dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--line2);
+}
+.dot.done { background: var(--c); opacity: .45; }
+.dot.now { background: var(--c); box-shadow: 0 0 0 3px var(--s); }
+.hud-right { display: flex; align-items: center; gap: 10px; }
+.hud-aff {
+  font-size: 12.5px; color: var(--ink2);
+  display: flex; align-items: center; gap: 5px;
+  min-width: 62px;
+}
+.hud-aff.show { font-variant-numeric: tabular-nums; color: var(--ink); }
+.mood-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+/* ---------- 场景 ---------- */
+.scene-wrap { padding-top: 30px; }
+.scene-stage { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+.scene-avatar {
+  width: 62px; height: 62px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; font-weight: 500;
+}
+.scene-meta { display: flex; flex-direction: column; gap: 2px; margin-bottom: 20px; }
+.scene-idx { font-size: 11.5px; color: var(--ink3); letter-spacing: .08em; }
+.scene-title { font-size: 17px; font-weight: 500; }
+.scene-place { font-size: 12.5px; color: var(--ink3); }
+
+.narration {
+  font-size: 14px; color: var(--ink2); line-height: 2;
+  margin: 0 0 20px;
+}
+.bubble {
+  background: var(--card); border: 0.5px solid var(--line);
+  border-radius: var(--radius-lg); border-top-left-radius: 4px;
+  padding: 18px 22px; margin-bottom: 24px;
+}
+.bubble-name { font-size: 12px; color: var(--ink3); margin-bottom: 6px; }
+.bubble p { margin: 0; font-size: 15px; line-height: 1.9; }
+
+.options { display: flex; flex-direction: column; gap: 10px; }
+.option {
+  display: flex; align-items: flex-start; gap: 12px; text-align: left;
+  background: var(--card); border: 0.5px solid var(--line);
+  border-radius: var(--radius); padding: 16px 18px;
+  font-size: 14.5px; line-height: 1.75; color: var(--ink);
+  transition: border-color .16s, background .16s, transform .16s;
+}
+.option:hover:not(:disabled) { border-color: var(--line2); transform: translateX(2px); }
+.option:disabled { cursor: default; }
+.option.dim { opacity: .38; }
+.option.picked { border-color: var(--ink); background: #FCFBF9; }
+.opt-key {
+  flex-shrink: 0; width: 20px; height: 20px; border-radius: 5px;
+  background: var(--bg); border: 0.5px solid var(--line2);
+  font-size: 11.5px; color: var(--ink3);
+  display: flex; align-items: center; justify-content: center;
+  margin-top: 3px;
+}
+.opt-text { flex: 1; }
+
+/* 数字键提示：5 个选项才第一次值得提示 */
+.key-hint {
+  font-size: 11.5px; color: var(--ink3);
+  margin: 12px 2px 0; letter-spacing: .02em;
+}
+
+/* ---------- 反馈 ---------- */
+.reaction {
+  margin-top: 24px; padding: 20px 22px;
+  background: var(--card); border: 0.5px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+.reaction-tags { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 12px; }
+.tagchip {
+  font-size: 11.5px; color: var(--ink2);
+  background: var(--bg); border: 0.5px solid var(--line);
+  border-radius: 999px; padding: 3px 11px;
+}
+.reaction-text { font-size: 14.5px; line-height: 1.95; margin: 0 0 16px; }
+.reaction-score {
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  border-top: 0.5px solid var(--line); padding-top: 14px;
+}
+.rs-delta { font-size: 19px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.rs-delta.up { color: var(--up); }
+.rs-delta.down { color: var(--down); }
+.rs-mood { font-size: 12.5px; color: var(--ink2); display: flex; align-items: center; gap: 5px; }
+.rs-total { font-size: 12.5px; color: var(--ink3); margin-left: auto; font-variant-numeric: tabular-nums; }
+
+.warn-box {
+  margin-top: 14px; padding: 14px 18px; border-radius: var(--radius);
+  background: #FCEBEB; border-left: 2px solid #A32D2D;
+  font-size: 13px; color: #501313; line-height: 1.85;
+}
+.warn-box strong { font-weight: 500; }
+
+#nextBtn { margin-top: 22px; }
+
+/* ---------- 结局 ---------- */
+.ending-card {
+  background: var(--s); border-radius: var(--radius-lg);
+  padding: 36px 30px; margin-bottom: 22px;
+  border: 0.5px solid var(--c);
+}
+.ending-badge {
+  display: inline-block; font-size: 12px; font-weight: 500;
+  color: #fff; background: var(--c);
+  border-radius: 999px; padding: 5px 16px; margin-bottom: 18px;
+}
+.ending-name { font-size: 25px; font-weight: 500; margin: 0 0 18px; }
+.ending-code { font-size: 14px; color: var(--c); opacity: .7; letter-spacing: .06em; }
+.ending-top { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
+.ending-top .ending-name { margin: 0 0 6px; }
+.ending-top-text { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.ending-text { font-size: 15px; line-height: 2.1; margin: 0; color: var(--ink); }
+
+/* 用 flex 而非固定三列：剧本模式结局 2 项、自由对话模式结局 3 项，
+   固定 repeat(3,1fr) 会让 2 项时右侧空出一列。flex 下无论几项都均分。 */
+.ending-stats {
+  display: flex; gap: 12px;
+  margin-bottom: 18px;
+}
+.stat {
+  flex: 1 1 0; min-width: 0;
+  background: var(--card); border: 0.5px solid var(--line);
+  border-radius: var(--radius); padding: 16px;
+  display: flex; flex-direction: column; gap: 4px;
+}
+.stat-label { font-size: 11.5px; color: var(--ink3); }
+.stat-val { font-size: 20px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.stat-mood { display: inline-flex; align-items: center; gap: 7px; }
+
+.ending-behavior {
+  background: var(--card); border: 0.5px solid var(--line);
+  border-radius: var(--radius); padding: 16px 18px; margin-bottom: 22px;
+}
+.tagrow { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 10px; }
+
+.ending-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 26px; }
+.ending-hint {
+  background: var(--card); border: 0.5px solid var(--line);
+  border-left: 2px solid var(--ink3);
+  border-radius: var(--radius); padding: 15px 18px; margin-bottom: 18px;
+  font-size: 13px; color: var(--ink2); line-height: 1.9;
+}
+.ending-note {
+  font-size: 12.5px; color: var(--ink3); line-height: 1.9;
+  border-top: 0.5px solid var(--line); padding-top: 18px;
+}
+
+/* ---------- 结局页：关键选择回看（state.log 从死数据变成可读复盘） ---------- */
+.ending-log {
+  background: var(--card); border: 0.5px solid var(--line);
+  border-radius: var(--radius); padding: 14px 18px; margin-bottom: 22px;
+}
+.ending-log > summary {
+  cursor: pointer; font-size: 13px; color: var(--ink2); list-style: none;
+}
+.ending-log > summary::-webkit-details-marker { display: none; }
+.ending-log > summary::before { content: '▸ '; color: var(--ink3); }
+.ending-log[open] > summary::before { content: '▾ '; }
+.log-list { list-style: none; margin: 14px 0 0; padding: 0; }
+.log-row {
+  display: flex; flex-direction: column; gap: 5px;
+  padding: 11px 0; border-top: 0.5px solid var(--line);
+}
+.log-row:first-child { border-top: none; }
+.log-row.is-mine .log-said { color: var(--up); }
+.log-scene { font-size: 11.5px; color: var(--ink3); letter-spacing: .04em; }
+.log-said { font-size: 13.5px; color: var(--ink); line-height: 1.7; }
+.log-meta { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.log-delta { font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.log-delta.up { color: var(--up); }
+.log-delta.down { color: var(--down); }
+.tagchip.mine { color: #fff; background: var(--up); border-color: var(--up); }
+/* 破坏性操作用红色，而不是和主按钮同款 */
+.primary-btn.danger { background: var(--up); }
+.primary-btn.danger:hover { opacity: .9; }
+
+/* ---------- 自由对话模式：入口 ---------- */
+.title-actions.second { margin-top: 12px; }
+.free-entry { font-size: 13.5px; padding: 11px 22px; }
+
+/* ---------- 自由对话模式：设置页 ---------- */
+.fc-head { display: flex; align-items: center; gap: 16px; margin-bottom: 26px; }
+.fc-head-avatar { width: 64px; height: 64px; border-radius: 50%; font-size: 24px; }
+.fc-head-text { display: flex; flex-direction: column; gap: 3px; }
+.fc-head-name { font-size: 22px; font-weight: 500; margin: 0; }
+.fc-head-sub { font-size: 12.5px; color: var(--ink3); margin: 0; letter-spacing: .04em; }
+
+.fc-card {
+  background: var(--card); border: 0.5px solid var(--line);
+  border-radius: var(--radius-lg); padding: 24px 24px 22px; margin-bottom: 16px;
+}
+.fc-card-title { font-size: 15px; font-weight: 500; margin: 0 0 14px; }
+.fc-rules { margin: 0; padding-left: 18px; }
+.fc-rules li { font-size: 13.5px; color: var(--ink2); line-height: 1.9; margin-bottom: 7px; }
+.fc-rules strong { font-weight: 500; color: var(--ink); }
+.fc-note { font-size: 12.5px; color: var(--ink2); line-height: 1.85; margin: 0 0 18px; }
+.fc-note strong { font-weight: 500; color: var(--ink); }
+
+.fc-field { display: block; margin-bottom: 14px; }
+.fc-label { display: block; font-size: 12px; color: var(--ink3); margin-bottom: 6px; }
+.fc-input {
+  width: 100%; font-family: inherit; font-size: 14px; color: var(--ink);
+  background: var(--bg); border: 0.5px solid var(--line2);
+  border-radius: 10px; padding: 11px 14px; outline: none;
+  transition: border-color .16s, background .16s;
+}
+.fc-input:focus { border-color: var(--ink3); background: #fff; }
+select.fc-input { appearance: none; cursor: pointer; }
+.fc-hint { font-size: 11.5px; color: var(--ink3); line-height: 1.8; margin: 0 0 16px; word-break: break-all; }
+.fc-hint a { color: var(--ink2); }
+.fc-check { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--ink2); margin-bottom: 20px; }
+.fc-check input { accent-color: var(--ink); }
+.fc-setup-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.fc-status { font-size: 12.5px; color: var(--ink3); margin: 14px 0 0; min-height: 20px; line-height: 1.7; }
+.fc-status.ok { color: var(--down); }
+.fc-status.err { color: var(--up); }
+
+/* ---------- 自由对话模式：对话页 ---------- */
+.chat-wrap { padding-top: 26px; padding-bottom: 40px; }
+.fc-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--line2); display: inline-block;
+}
+.fc-dot.done { background: var(--c); opacity: .5; }
+/* 自由对话模式有 20 轮，按 6px 点排下来要 215px，太占地方；
+   这里单独缩小成 4px / 3px 间距，总宽约 137px。剧本模式（5~8 场）不受影响。 */
+#freeHud .fc-dot { width: 4px; height: 4px; }
+#freeHud .hud-dots { gap: 3px; }
+
+.fc-meta { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+.fc-meta-idx { font-size: 11.5px; color: var(--ink3); letter-spacing: .08em; }
+.fc-meta-note { font-size: 12px; color: var(--ink3); }
+
+.fc-stream { display: flex; flex-direction: column; gap: 14px; margin-bottom: 22px; }
+.fc-msg { display: flex; flex-direction: column; max-width: 86%; }
+.fc-msg.them { align-self: flex-start; align-items: flex-start; }
+.fc-msg.you { align-self: flex-end; align-items: flex-end; }
+.fc-who { font-size: 11.5px; color: var(--ink3); margin: 0 0 5px 4px; }
+.fc-bubble {
+  background: var(--card); border: 0.5px solid var(--line);
+  border-radius: var(--radius-lg); border-top-left-radius: 4px;
+  padding: 14px 18px; font-size: 14.5px; line-height: 1.9;
+}
+.fc-msg.you .fc-bubble {
+  background: var(--ink); color: #fff; border-color: var(--ink);
+  border-top-left-radius: var(--radius-lg); border-top-right-radius: 4px;
+}
+.fc-delta {
+  display: inline-block; margin-left: 10px; font-size: 13px; font-weight: 500;
+  font-variant-numeric: tabular-nums; vertical-align: 1px;
+}
+.fc-delta.up { color: var(--up); }
+.fc-delta.down { color: var(--down); }
+
+.fc-typing { display: inline-flex; gap: 5px; align-items: center; padding: 16px 20px; }
+.fc-typing span {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--ink3); opacity: .4;
+  animation: fcbounce 1.1s infinite ease-in-out;
+}
+.fc-typing span:nth-child(2) { animation-delay: .16s; }
+.fc-typing span:nth-child(3) { animation-delay: .32s; }
+@keyframes fcbounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: .35; }
+  30% { transform: translateY(-4px); opacity: .85; }
+}
+
+.fc-endrow { display: flex; justify-content: center; padding: 6px 0 4px; }
+
+.fc-composer {
+  position: sticky; bottom: 0; z-index: 15;
+  display: flex; gap: 10px; align-items: flex-end;
+  background: linear-gradient(to bottom, rgba(247,245,241,0), var(--bg) 22%);
+  padding: 16px 0 4px;
+}
+.fc-textarea {
+  flex: 1; font-family: inherit; font-size: 14.5px; line-height: 1.7; color: var(--ink);
+  background: var(--card); border: 0.5px solid var(--line2);
+  border-radius: var(--radius); padding: 13px 16px; outline: none;
+  resize: none; min-height: 48px; max-height: 140px;
+  transition: border-color .16s;
+}
+.fc-textarea:focus { border-color: var(--ink3); }
+.fc-textarea:disabled { opacity: .55; }
+.fc-composer .primary-btn { padding: 13px 26px; flex-shrink: 0; }
+
+.fc-err { margin-top: 12px; }
+.fc-error {
+  background: #FCEBEB; border-left: 2px solid #A32D2D;
+  border-radius: var(--radius); padding: 12px 16px;
+  font-size: 12.5px; color: #501313; line-height: 1.8;
+}
+.fc-last { font-size: 14px; line-height: 1.95; margin: 10px 0 0; color: var(--ink); }
+/* 「有一段没聊完的对话」卡片：自由对话模式原来不留存档 */
+.fc-resume { border-color: var(--line2); background: #FCFBF9; }
+.fc-resume .fc-note { margin-bottom: 16px; }
+
+/* ---------- 页内确认条 ----------
+   替代原生 confirm()：嵌入预览 / sandbox iframe（无 allow-modals）会把原生 modal
+   静默忽略并恒返回 false，导致「点了没反应」。自绘确认条在任何环境都可靠。 */
+.confirm-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 80;
+  display: flex; justify-content: center;
+  padding: 14px 18px calc(14px + env(safe-area-inset-bottom, 0px));
+  background: rgba(255, 255, 255, 0.97);
+  border-top: 1px solid var(--line2);
+  backdrop-filter: blur(8px);
+  animation: cbIn .18s ease-out;
+}
+@keyframes cbIn {
+  from { transform: translateY(16px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+.cb-inner {
+  display: flex; align-items: center; gap: 12px;
+  width: 100%; max-width: 640px; flex-wrap: wrap;
+}
+.cb-msg { flex: 1; min-width: 180px; font-size: 13.5px; color: var(--ink2); line-height: 1.7; }
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 560px) {
+  .game-title { font-size: 38px; }
+  .wrap { padding: 28px 18px 70px; }
+  /* 选角页原来在窄屏退化成单列 16 张卡（每个群体 4 行），滚动极长。
+     保持 2 列，只压缩卡片内部。 */
+  .type-grid { gap: 10px; }
+  .type-card { padding: 13px 13px 11px; gap: 4px; }
+  .tc-code { font-size: 15px; }
+  .tc-name { font-size: 12.5px; }
+  .tc-stack { font-size: 10.5px; }
+  .tc-line { font-size: 11.5px; margin-top: 4px; }
+  .gender-grid { grid-template-columns: 1fr; }
+  .ending-stats { flex-direction: column; }
+
+  /* HUD 原来 flex-wrap:wrap 会折成两行，sticky 常驻吃掉约 89px（占 844px 视口的 10.6%）。
+     窄屏收成严格一行：进度点让位给正文里的「第 N / 5 次相处」，按钮用小号。 */
+  .hud { padding: 9px 14px; gap: 8px; flex-wrap: nowrap; }
+  .hud-left { gap: 8px; flex-wrap: nowrap; min-width: 0; overflow: hidden; }
+  .hud-name { font-size: 14px; white-space: nowrap; }
+  .hud-dots { display: none; }
+  .hud-right { gap: 6px; flex-wrap: nowrap; }
+  .hud-right .ghost-btn { padding: 4px 9px; font-size: 11.5px; }
+  .hud-aff { min-width: 0; font-size: 11.5px; white-space: nowrap; }
+
+  .fc-msg { max-width: 92%; }
+  .fc-composer { flex-direction: column; align-items: stretch; }
+  .fc-composer .primary-btn { width: 100%; }
+  .fc-head { gap: 12px; }
+  .confirm-bar { padding: 12px 14px calc(12px + env(safe-area-inset-bottom, 0px)); }
+  .cb-inner { gap: 10px; }
+  .cb-msg { min-width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+  /* 原来只关了 transition，打字动画和确认条滑入仍在播 */
+  *, *::before, *::after { animation: none !important; }
+}
